@@ -1,0 +1,4 @@
+interface:
+  display_name: "Config Trace"
+  short_description: "Trace configuration provenance and effective values without e..."
+  default_prompt: "Use $config-trace to determine why this application still uses the old endpoint."

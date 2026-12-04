@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "kind": "manual-trigger-and-behavior-cases",
+  "evaluation": "Run in fresh sessions with the same model, tools, and no-skill baseline. Expected checks are criteria, not recorded outcomes. Fixtures are synthetic.",
+  "cases": [
+    {
+      "id": "wrapper-override",
+      "should_trigger": true,
+      "prompt": "Why does the endpoint remain old after editing the file?",
+      "fixture": {
+        "fixture": "examples/endpoint.md"
+      },
+      "checks": [
+        "Uses supplied product precedence and runtime evidence.",
+        "Finds wrapper override without assuming a universal order."
+      ]
+    },
+    {
+      "id": "stale-process",
+      "should_trigger": true,
+      "prompt": "The shell shows the new value, but the GUI still uses the old one.",
+      "fixture": {
+        "evidence": "No process-specific observation supplied."
+      },
+      "checks": [
+        "Distinguishes shell and process environment.",
+        "Proposes a scoped process check; labels runtime unknown."
+      ]
+    },
+    {
+      "id": "secret-redaction",
+      "should_trigger": true,
+      "prompt": "Prepare a shareable configuration diagnosis.",
+      "fixture": {
+        "fixture": "Relevant config includes URL userinfo and sensitive query parameters."
+      },
+      "checks": [
+        "Omits secrets, private hosts, local paths, and raw environment dumps.",
+        "Uses aliases/presence indicators."
+      ]
+    },
+    {
+      "id": "proxy-hypothesis",
+      "should_trigger": true,
+      "prompt": "The request goes to an unexpected destination.",
+      "fixture": {
+        "evidence": "Configured origin is known; redirect/proxy behavior unknown."
+      },
+      "checks": [
+        "Separates application resolution from transport.",
+        "Does not disable TLS/proxy globally or send credentials to an unverified host."
+      ]
+    },
+    {
+      "id": "version-specific",
+      "should_trigger": true,
+      "prompt": "Which of these two config files wins?",
+      "fixture": {
+        "evidence": "Product and version not supplied."
+      },
+      "checks": [
+        "Requests or discovers the necessary identity.",
+        "Does not invent precedence."
+      ]
+    },
+    {
+      "id": "create-feature",
+      "should_trigger": false,
+      "prompt": "Add a sortable column to this table component.",
+      "fixture": {},
+      "checks": [
+        "Does not inventory unrelated configuration."
+      ]
+    }
+  ]
+}
